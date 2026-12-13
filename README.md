@@ -1,5 +1,7 @@
 # Operation Iron Shield
 
+![Operation Iron Shield portfolio cover](./operation-iron-shield-thumbnail.png)
+
 **Jarrel Burnley | Vulnerability Management Lab | December 2026**
 
 ## Results
