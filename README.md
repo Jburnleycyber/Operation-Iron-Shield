@@ -40,53 +40,49 @@ Compared successful authenticated scans of the same host using Basic Network Sca
 
 Maintain recurring authenticated assessments, prioritize known exploited vulnerabilities, test changes before production rollout and track exceptions. Nessus Essentials export was unavailable, so evidence is screenshot-based. Baseline medium count is not legible and is excluded from percentage calculations. Authentication setup issues were resolved before measurement; they are not remediation results.
 
-## Selected evidence
+## Illustrated walkthrough
 
-### Authenticated baseline: 5 critical, 12 high, 86 informational.
+### 1. Establish the baseline
 
-![Authenticated baseline: 5 critical, 12 high, 86 informational.](evidence/01-baseline-host.png)
+I ran an authenticated Nessus scan against one Windows 11 lab VM. It showed 5 critical and 12 high findings. The findings list gave me the evidence to prioritize what to fix first.
 
-### Baseline findings and patch assessment coverage.
+![Authenticated Nessus baseline by severity](./evidence/01-baseline-host.png)
 
-![Baseline findings and patch assessment coverage.](evidence/02-baseline-findings.png)
+![Findings used to prioritize remediation](./evidence/02-baseline-findings.png)
 
-### Installed Windows updates and hotfix evidence.
+### 2. Apply and verify updates
 
-![Installed Windows updates and hotfix evidence.](evidence/03-installed-updates.png)
+I applied Windows, Edge, and Defender updates and checked the installed updates and versions before scanning again.
 
-### Microsoft Edge update verification.
+![Installed Windows updates](./evidence/03-installed-updates.png)
 
-![Microsoft Edge update verification.](evidence/04-edge-update.png)
+![Updated Microsoft Edge version](./evidence/04-edge-update.png)
 
-### Microsoft Defender version verification.
+![Updated Microsoft Defender version](./evidence/05-defender-update.png)
 
-![Microsoft Defender version verification.](evidence/05-defender-update.png)
+### 3. Investigate the remaining high finding
 
-### Authenticated post-patch scan.
+The authenticated rescan reduced the count to one high finding. I reviewed Nessus’s supporting evidence and applied the missing Windows signature-validation mitigation rather than assuming patching had closed it.
 
-![Authenticated post-patch scan.](evidence/06-post-patch-host.png)
+![Authenticated post-patch scan](./evidence/06-post-patch-host.png)
 
-### One remaining high finding after patching.
+![One high finding remains](./evidence/07-post-patch-findings.png)
 
-![One remaining high finding after patching.](evidence/07-post-patch-findings.png)
+![Scanner evidence for the missing mitigation](./evidence/08-residual-risk.png)
 
-### CVE-2013-3900: missing signature validation mitigation.
+![Registry mitigation applied](./evidence/09-registry-hardening.png)
 
-![CVE-2013-3900: missing signature validation mitigation.](evidence/08-residual-risk.png)
+### 4. Verify closure on the same host
 
-### Registry mitigation commands completed.
+The final authenticated scan returned zero critical and zero high findings, with 87 informational findings still reported. That verifies the result within the scope of this lab scan.
 
-![Registry mitigation commands completed.](evidence/09-registry-hardening.png)
+![Final authenticated scan by severity](./evidence/10-final-host.png)
 
-### Final authenticated scan: 87 informational findings.
+![Final informational findings list](./evidence/11-final-findings.png)
 
-![Final authenticated scan: 87 informational findings.](evidence/10-final-host.png)
+### 5. Remove temporary scanning access
 
-### Final list: informational findings only.
+I removed the temporary access changes used for the authenticated assessment. The cleanup commands showed no visible errors; I did not run another scan afterward.
 
-![Final list: informational findings only.](evidence/11-final-findings.png)
-
-### Temporary scanning access cleanup commands completed without visible errors.
-
-![Temporary scanning access cleanup commands completed without visible errors.](evidence/12-cleanup.png)
+![Cleanup command output](./evidence/12-cleanup.png)
 
